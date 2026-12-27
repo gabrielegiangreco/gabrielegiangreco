@@ -1,7 +1,8 @@
-# Academic website V4.1
+# Academic website — V2.2 editorial edition
 
-Copy the contents into the existing GitHub Desktop repository, preserving `.git/`. Commit and push. CNAME and all publication URLs remain unchanged.
+Based on V2. The nine public page URLs, publication metadata and BibTeX references remain unchanged. No 3D or scroll animation.
 
-Motion is opt-in. The cargo door is now an original explanatory schematic, not measured geometry; its control changes the illustrative hinge angle only.
+Copy all files from this archive into the existing GitHub Desktop repository. Preserve `.git/`. The included CNAME points to gabrielegiangreco.com. Commit to main and push. Files from V3/V4 left in assets are not referenced by this edition.
 
-Conference image sources: AIAA official media kit (https://advertise.aiaa.org/events-forums/; AIAA horizontal logo and AVIATION graphic), MetroAeroSpace website (https://metroaerospace.org/mas2026/). The images are remotely linked because downloads could not be completed in the authoring environment. The site uses visible conference names and dates even if external graphics cannot load; the remote MetroAeroSpace image may change when the organizer updates its site. AIAA SciTech uses the organizer logo with the event name rather than a separate event-specific logo. The graphics identify the publication venue and do not imply endorsement.
+## Conference and publisher graphics
+AIAA institutional mark and AVIATION promotional graphic: https://advertise.aiaa.org/events-forums/ . SciTech uses the official AIAA mark alongside the conference name, not a separate SciTech logo. MetroAeroSpace uses the edition-specific combined IEEE / Madrid 2026 logo from https://metroaerospace.org/mas2026/ . Images are linked remotely; download is unavailable in the authoring environment. The AIAA and MetroAeroSpace images were verified through web retrieval. The AVIATION promotional image URL was located on the official page, but the image itself could not be retrieved. If any image fails, text remains visible. Logos identify publication venues and publishers; they do not imply endorsement.
