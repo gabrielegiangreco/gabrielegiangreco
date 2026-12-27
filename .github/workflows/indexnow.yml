@@ -1,0 +1,55 @@
+name: IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Submit published sitemap URLs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+
+          host = 'gabrielegiangreco.com'
+          base = 'https://' + host
+          key = '27e6025065bb2425d101f2eeb1cc3183'
+          key_url = f'{base}/{key}.txt'
+          with urllib.request.urlopen(key_url, timeout=30) as response:
+              if response.read().decode('utf-8-sig').strip() != key:
+                  raise SystemExit('IndexNow key file does not match the key.')
+          with urllib.request.urlopen(base + '/sitemap.xml', timeout=30) as response:
+              sitemap = ET.fromstring(response.read())
+          namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = sorted({loc.text.strip() for loc in sitemap.findall('s:url/s:loc', namespace)
+                         if loc.text and loc.text.strip()})
+          if not urls or len(urls) > 10000:
+              raise SystemExit('Unexpected sitemap URL count.')
+          if any(urllib.parse.urlsplit(url).netloc != host or
+                 urllib.parse.urlsplit(url).scheme != 'https' for url in urls):
+              raise SystemExit('Sitemap contains an unexpected host or scheme.')
+          payload = {'host': host, 'key': key, 'keyLocation': key_url, 'urlList': urls}
+          request = urllib.request.Request('https://api.indexnow.org/indexnow',
+              data=json.dumps(payload).encode('utf-8'),
+              headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+          with urllib.request.urlopen(request, timeout=30) as response:
+              status = response.status
+          print(f'IndexNow HTTP {status}: {len(urls)} URLs submitted.')
+          if status == 202:
+              print('Submission received; key validation pending.')
+          elif status != 200:
+              raise SystemExit(f'Unexpected HTTP status: {status}')
+          PY
