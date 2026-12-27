@@ -1,5 +1,7 @@
-# Academic website V4
+# Academic website V4.1
 
-Copy the CONTENTS of this directory into your cloned GitHub repository. Keep `.git/`. The package includes the existing `CNAME` for gabrielegiangreco.com. Commit to main, then Push origin in GitHub Desktop.
+Copy the contents into the existing GitHub Desktop repository, preserving `.git/`. Commit and push. CNAME and all publication URLs remain unchanged.
 
-All WebGL geometry and poster images are original conceptual illustrations, not measured flight data, actual aircraft designs or experimental equipment. No third-party photos or remote libraries are used. A self-contained Canvas 2D depth-buffer renderer is used when WebGL is unavailable; static posters are shown if both renderers are unavailable. Animations support pause and reduced-motion preferences. Existing publication URLs, citations and structured data are retained from V2. Descriptive summaries are not original abstracts.
+Motion is opt-in. The cargo door is now an original explanatory schematic, not measured geometry; its control changes the illustrative hinge angle only.
+
+Conference image sources: AIAA official media kit (https://advertise.aiaa.org/events-forums/; AIAA horizontal logo and AVIATION graphic), MetroAeroSpace website (https://metroaerospace.org/mas2026/). The images are remotely linked because downloads could not be completed in the authoring environment. The site uses visible conference names and dates even if external graphics cannot load; the remote MetroAeroSpace image may change when the organizer updates its site. AIAA SciTech uses the organizer logo with the event name rather than a separate event-specific logo. The graphics identify the publication venue and do not imply endorsement.
