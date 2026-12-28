@@ -1,4 +1,4 @@
-# Academic website — V2.5 modular typographic edition
+# Academic website — V2.6 modular typographic edition
 
 Based on V2. The nine public page URLs, publication metadata and BibTeX references remain unchanged. No 3D or scroll animation.
 
@@ -17,3 +17,6 @@ The original logo has been converted to a transparent PNG, with white matte remo
 
 ## V2.5 design
 Helvetica Neue / Helvetica / Arial system stack, twelve-column desktop grid, colour-coded research rules and restrained typography. No font downloads or new animation. Existing URLs and search-engine verification files are unchanged.
+
+## V2.6
+Subtle 360 ms hover transitions, reduced-motion support and CSS cache version bump. Merge into existing repository; preserve verification files and workflows.
